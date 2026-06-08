@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sayang ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --rose:#2563eb;
+  --rose-light:#dbeafe;
+  --rose-dark:#1e40af;
+  --gold:#60a5fa;
+  --gold-light:#bfdbfe;
+  --cream:#f8fbff;
+  --dark:#0f172a;
+  --mid:#334155;
+  --text:#1e293b;
+  --white:#ffffff;
+  --pink-soft:#eff6ff;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Lato',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* DARK MODE */
+body.dark{
+  --cream:#0d0608;--text:#f5d0dc;--dark:#f5d0dc;
+  --mid:#f9d0dc;--pink-soft:#1a0810;--white:#1a0810;
+  background:#0d0608;color:#f5d0dc;
+}
+body.dark .section{background:#120509}
+body.dark .card{background:#1a0810;border-color:#3a1525}
+body.dark .nav{background:rgba(13,6,8,0.95)}
+
+/* HEART RAIN */
+#hearts-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.4}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(253,246,240,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rose-light);
+  padding:0.75rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{font-family:'Dancing Script',cursive;font-size:1.5rem;color:var(--rose)}
+.nav-links{display:flex;gap:1.5rem;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;color:var(--text);font-size:0.85rem;letter-spacing:.5px;transition:color .3s}
+.nav-links a:hover{color:var(--rose)}
+.dark-toggle{
+  background:var(--rose);border:none;color:white;
+  padding:.4rem .9rem;border-radius:20px;cursor:pointer;font-size:.8rem;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:6rem 2rem 3rem;
+  position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%, #6eb9f2 0%, var(--cream) 60%);
+}
+.hero-petals{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.petal{position:absolute;font-size:1.5rem;animation:fall linear infinite;opacity:.6}
+@keyframes fall{
+  0%{transform:translateY(-50px) rotate(0deg);opacity:.6}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+.hero-subtitle{font-size:.9rem;letter-spacing:4px;text-transform:uppercase;color:var(--rose);margin-bottom:1rem;font-weight:300}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);line-height:1.1;color:var(--dark);margin-bottom:1rem}
+.hero-title span{color:var(--rose);font-style:italic}
+.hero-date{font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--gold);margin-bottom:2rem}
+.typing-text{font-size:1.1rem;color:var(--mid);min-height:2rem;font-family:'Playfair Display',serif;font-style:italic}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--rose);margin-left:2px;animation:blink .7s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.scroll-hint{margin-top:2.5rem;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.scroll-hint span{font-size:1.5rem}
+
+/* COUNTDOWN */
+.countdown-section{
+  background:linear-gradient(135deg,var(--rose) 0%,var(--rose-dark) 100%);
+  color:white;padding:4rem 2rem;text-align:center;
+}
+.countdown-section h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.5rem}
+.countdown-section p{opacity:.8;margin-bottom:2rem}
+.countdown-grid{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.countdown-box{
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  border-radius:16px;padding:1.5rem 2rem;min-width:100px;
+  backdrop-filter:blur(10px);
+}
+.countdown-num{font-size:3rem;font-weight:700;font-family:'Playfair Display',serif;line-height:1}
+.countdown-label{font-size:.75rem;letter-spacing:2px;opacity:.8;margin-top:.3rem;text-transform:uppercase}
+.confetti-container{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:999}
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall 4s linear forwards}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+/* SECTIONS */
+.section{padding:5rem 2rem;max-width:1000px;margin:0 auto}
+.section-tag{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:700;margin-bottom:.5rem;display:block}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);color:var(--dark);margin-bottom:1rem}
+.section-title em{color:var(--rose);font-style:italic}
+.divider{width:60px;height:3px;background:linear-gradient(90deg,var(--rose),var(--gold));border-radius:3px;margin:1rem 0 2.5rem}
+
+/* LOVE LETTER */
+.letter-container{
+  background:var(--white);
+  border:1px solid var(--rose-light);
+  border-radius:20px;padding:3rem;
+  box-shadow:0 20px 60px rgba(232,82,122,.1);
+  position:relative;
+}
+.letter-container::before{
+  content:'❝';position:absolute;top:-20px;left:30px;
+  font-size:4rem;color:var(--rose);font-family:serif;opacity:.3;
+}
+.letter-para{
+  font-family:'Playfair Display',serif;font-style:italic;
+  line-height:1.9;font-size:1.05rem;color:var(--mid);
+  margin-bottom:1.2rem;opacity:0;transform:translateY(20px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.letter-para.visible{opacity:1;transform:none}
+.letter-sig{font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--rose);text-align:right;margin-top:1.5rem}
+
+/* GALLERY */
+.gallery-wrapper{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    aspect-ratio:4/3;
+    background:#000;
+}
+.gallery-slide.active{opacity:1}
+.gallery-slide .slide-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(0,0,0,.6));
+  color:white;padding:2rem;font-family:'Playfair Display',serif;
+  font-size:1.2rem;font-style:italic;
+}
+.gallery-slide .emoji-bg{font-size:8rem;opacity:.3;position:absolute}
+.gallery-nav{display:flex;gap:.5rem;justify-content:center;margin-top:1rem}
+.gallery-dot{width:8px;height:8px;border-radius:50%;background:var(--rose-light);cursor:pointer;transition:all .3s}
+.gallery-dot.active{background:var(--rose);transform:scale(1.4)}
+.gallery-btns{display:flex;gap:1rem;justify-content:center;margin-top:1rem}
+.gallery-btn{
+  background:var(--rose);color:white;border:none;
+  width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.1rem;
+  transition:transform .2s;
+}
+.gallery-btn:hover{transform:scale(1.1)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:3rem}
+.timeline::before{content:'';position:absolute;left:1rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--rose),var(--gold))}
+.timeline-item{
+  position:relative;margin-bottom:2.5rem;
+  opacity:0;transform:translateX(-30px);
+  transition:all .7s ease;
+}
+.timeline-item.visible{opacity:1;transform:none}
+.timeline-dot{
+  position:absolute;left:-2.2rem;top:.3rem;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--rose);border:3px solid white;
+  box-shadow:0 0 0 3px var(--rose);
+}
+.timeline-year{font-size:.8rem;color:var(--rose);font-weight:700;letter-spacing:1px;margin-bottom:.3rem}
+.timeline-event{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark)}
+.timeline-desc{font-size:.9rem;color:var(--mid);margin-top:.3rem;line-height:1.6}
+
+/* QUIZ */
+.quiz-container{background:var(--white);border-radius:20px;padding:2.5rem;border:1px solid var(--rose-light)}
+.quiz-progress-bar{height:4px;background:var(--rose-light);border-radius:2px;margin-bottom:2rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:var(--rose);transition:width .5s ease}
+.quiz-q-num{font-size:.8rem;color:var(--rose);font-weight:700;letter-spacing:1px;margin-bottom:.5rem}
+.quiz-question{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dark);margin-bottom:1.5rem;line-height:1.5}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.quiz-opt{
+  background:var(--pink-soft);border:2px solid transparent;
+  padding:.9rem 1rem;border-radius:12px;cursor:pointer;
+  font-size:.9rem;text-align:left;transition:all .3s;
+}
+.quiz-opt:hover{border-color:var(--rose);background:var(--rose-light)}
+.quiz-opt.correct{border-color:#4caf50;background:#e8f5e9;color:#1b5e20}
+.quiz-opt.wrong{border-color:#f44336;background:#ffebee;color:#b71c1c}
+.quiz-score-display{text-align:center;padding:2rem}
+.quiz-score-num{font-size:4rem;font-weight:700;color:var(--rose);font-family:'Playfair Display',serif}
+
+/* 100 ALASAN */
+.alasan-box{
+  background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color:white;border-radius:20px;padding:3rem;text-align:center;
+  min-height:200px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1.5rem;
+}
+.alasan-num{font-size:.85rem;letter-spacing:2px;opacity:.7;text-transform:uppercase}
+.alasan-text{font-family:'Playfair Display',serif;font-size:1.5rem;font-style:italic;line-height:1.5;max-width:600px}
+.alasan-btn{
+  background:white;color:var(--rose);border:none;
+  padding:.9rem 2.5rem;border-radius:30px;cursor:pointer;
+  font-weight:700;font-size:1rem;transition:all .3s;
+}
+.alasan-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+
+/* GUEST BOOK */
+.guestbook-form{background:var(--white);border-radius:20px;padding:2rem;border:1px solid var(--rose-light);margin-bottom:2rem}
+.guestbook-form input,.guestbook-form textarea{
+  width:100%;padding:.9rem 1.2rem;border:1px solid var(--rose-light);
+  border-radius:10px;margin-bottom:1rem;font-family:'Lato',sans-serif;
+  font-size:.95rem;background:var(--cream);color:var(--text);
+  outline:none;transition:border-color .3s;
+}
+.guestbook-form input:focus,.guestbook-form textarea:focus{border-color:var(--rose)}
+.guestbook-form textarea{min-height:100px;resize:vertical}
+.btn-submit{
+  background:var(--rose);color:white;border:none;
+  padding:.9rem 2rem;border-radius:30px;cursor:pointer;
+  font-size:1rem;font-weight:700;transition:all .3s;width:100%;
+}
+.btn-submit:hover{background:var(--rose-dark);transform:translateY(-2px)}
+.guestbook-entries{display:flex;flex-direction:column;gap:1rem}
+.entry-card{
+  background:var(--white);border:1px solid var(--rose-light);
+  border-radius:14px;padding:1.2rem 1.5rem;
+  animation:slideIn .4s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.entry-name{font-weight:700;color:var(--rose);margin-bottom:.3rem}
+.entry-msg{font-style:italic;color:var(--mid);line-height:1.6;font-size:.95rem}
+.entry-date{font-size:.75rem;color:#aaa;margin-top:.5rem}
+
+/* LOVE METER */
+.love-meter-wrap{text-align:center}
+.love-bar-bg{
+  width:100%;height:30px;background:var(--rose-light);
+  border-radius:15px;overflow:hidden;margin:1rem 0;
+  position:relative;
+}
+.love-bar-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--rose),var(--rose-dark));
+  border-radius:15px;transition:width 2s cubic-bezier(.25,.46,.45,.94);
+  position:relative;
+}
+.love-bar-fill::after{
+  content:'💖';position:absolute;right:-5px;top:50%;
+  transform:translateY(-50%);font-size:1.2rem;
+}
+.love-pct{font-size:3rem;font-weight:700;color:var(--rose);font-family:'Playfair Display',serif}
+
+/* GIFT BOX */
+.gift-area{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:1.5rem}
+.gift-box{
+  font-size:6rem;cursor:pointer;transition:transform .3s;
+  animation:giftBob 3s ease-in-out infinite;
+  position:relative;display:inline-block;
+}
+@keyframes giftBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.gift-box:hover{transform:scale(1.1) translateY(-5px);animation:none}
+.gift-box.opened{animation:giftOpen .5s ease forwards}
+@keyframes giftOpen{0%{transform:scale(1)}50%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(0);opacity:0}}
+.gift-message{
+  background:linear-gradient(135deg,var(--rose-light),var(--gold-light));
+  border:1px solid var(--gold);border-radius:20px;padding:2rem 3rem;
+  text-align:center;max-width:500px;
+  opacity:0;transform:scale(.8);transition:all .6s ease;
+}
+.gift-message.show{opacity:1;transform:scale(1)}
+.gift-message p{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--mid);line-height:1.7;font-style:italic}
+
+/* VIRTUAL BOUQUET */
+.bouquet-display{
+  text-align:center;font-size:5rem;line-height:1.5;
+  animation:bouquetFloat 4s ease-in-out infinite;
+}
+@keyframes bouquetFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.bouquet-btns{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem}
+.bouquet-btn{
+  background:white;border:2px solid var(--rose-light);
+  padding:.5rem 1rem;border-radius:20px;cursor:pointer;font-size:1.2rem;
+  transition:all .3s;
+}
+.bouquet-btn:hover{border-color:var(--rose);transform:scale(1.1)}
+.bouquet-btn.active{border-color:var(--rose);background:var(--rose-light)}
+
+/* MEMORY CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.memory-card{
+  height:160px;perspective:1000px;cursor:pointer;
+}
+.card-inner{
+  width:100%;height:100%;position:relative;
+  transform-style:preserve-3d;transition:transform .6s;
+}
+.memory-card.flipped .card-inner{transform:rotateY(180deg)}
+.card-face{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  border-radius:14px;display:flex;align-items:center;justify-content:center;
+  backface-visibility:hidden;
+}
+.card-front{
+  background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color:white;font-size:2.5rem;
+}
+.card-back{
+  background:white;border:1px solid var(--rose-light);
+  transform:rotateY(180deg);
+  font-style:italic;color:var(--mid);font-size:.9rem;
+  padding:1rem;text-align:center;font-family:'Playfair Display',serif;
+  line-height:1.5;
+}
+
+/* WISH TREE */
+.wish-tree-container{text-align:center}
+.wish-tree-svg{max-width:100%;height:300px}
+.wishes-grid{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem;justify-content:center}
+.wish-tag{
+  background:var(--pink-soft);border:1px solid var(--rose-light);
+  padding:.5rem 1rem;border-radius:20px;font-size:.85rem;
+  color:var(--mid);font-style:italic;
+  animation:tagFly .5s ease;
+}
+@keyframes tagFly{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+.wish-input-row{display:flex;gap:.5rem;margin-top:1rem}
+.wish-input{
+  flex:1;padding:.7rem 1rem;border:1px solid var(--rose-light);
+  border-radius:25px;font-family:'Lato',sans-serif;
+  background:var(--cream);color:var(--text);outline:none;
+}
+.wish-btn{
+  background:var(--rose);color:white;border:none;
+  padding:.7rem 1.5rem;border-radius:25px;cursor:pointer;font-weight:700;
+  transition:all .3s;
+}
+.wish-btn:hover{background:var(--rose-dark)}
+
+/* LOVE CALCULATOR */
+.calc-container{background:var(--white);border-radius:20px;padding:2rem;border:1px solid var(--rose-light);text-align:center}
+.calc-inputs{display:flex;gap:1rem;margin-bottom:1rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.calc-inputs input{
+  padding:.7rem 1.2rem;border:1px solid var(--rose-light);border-radius:10px;
+  font-family:'Lato',sans-serif;font-size:1rem;background:var(--cream);
+  color:var(--text);outline:none;max-width:200px;
+}
+.calc-heart{font-size:2rem;animation:heartbeat 1s ease-in-out infinite}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.calc-result{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  color:var(--rose);margin-top:1rem;min-height:2.5rem;
+  font-style:italic;
+}
+.calc-btn{
+  background:var(--rose);color:white;border:none;
+  padding:.8rem 2rem;border-radius:25px;cursor:pointer;font-weight:700;
+  transition:all .3s;margin-top:.5rem;
+}
+.calc-btn:hover{background:var(--rose-dark);transform:translateY(-2px)}
+
+/* SPIN WHEEL */
+.wheel-container{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.wheel-wrap{position:relative;width:280px;height:280px}
+#wheel-canvas{border-radius:50%;box-shadow:0 10px 40px rgba(232,82,122,.3)}
+.wheel-pointer{
+  position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+  font-size:2rem;z-index:10;
+}
+.spin-btn{
+  background:var(--rose);color:white;border:none;
+  padding:1rem 3rem;border-radius:30px;cursor:pointer;font-weight:700;font-size:1rem;
+  transition:all .3s;
+}
+.spin-btn:hover:not(:disabled){background:var(--rose-dark);transform:translateY(-2px)}
+.spin-btn:disabled{opacity:.6;cursor:not-allowed}
+.wheel-result{
+  font-family:'Playfair Display',serif;font-size:1.2rem;
+  color:var(--rose);font-style:italic;text-align:center;min-height:2rem;
+}
+
+/* SECRET MESSAGE */
+.secret-container{background:var(--dark);color:white;border-radius:20px;padding:2rem;text-align:center}
+.secret-container h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:1rem;opacity:.7}
+.secret-input-wrap{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.secret-input{
+  padding:.7rem 1.2rem;border:1px solid rgba(255,255,255,.3);border-radius:10px;
+  background:rgba(255,255,255,.1);color:white;font-size:1rem;
+  letter-spacing:3px;text-align:center;width:180px;outline:none;
+}
+.secret-btn{
+  background:var(--rose);color:white;border:none;
+  padding:.7rem 1.5rem;border-radius:10px;cursor:pointer;font-weight:700;
+  transition:all .3s;
+}
+.secret-msg{
+  margin-top:1.5rem;padding:1.5rem;background:rgba(255,255,255,.1);
+  border-radius:14px;font-family:'Playfair Display',serif;
+  font-style:italic;font-size:1.1rem;line-height:1.7;
+  display:none;animation:fadeIn .8s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* PLAYLIST */
+.playlist{background:var(--white);border-radius:20px;padding:1.5rem;border:1px solid var(--rose-light)}
+.playlist-item{
+  display:flex;align-items:center;gap:1rem;padding:.8rem;
+  border-radius:12px;cursor:pointer;transition:all .3s;margin-bottom:.3rem;
+}
+.playlist-item:hover,.playlist-item.playing{background:var(--pink-soft)}
+.playlist-item.playing{border-left:3px solid var(--rose)}
+.song-icon{width:40px;height:40px;border-radius:10px;background:var(--rose-light);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.song-title{font-weight:700;font-size:.9rem;color:var(--dark)}
+.song-artist{font-size:.8rem;color:var(--mid);margin-top:.1rem}
+.song-note{font-size:.75rem;color:var(--rose);font-style:italic;margin-top:.2rem}
+.now-playing{
+  background:linear-gradient(135deg,var(--rose),var(--rose-dark));
+  color:white;border-radius:14px;padding:1rem 1.5rem;
+  display:flex;align-items:center;gap:1rem;margin-bottom:1rem;
+}
+.music-anim{display:flex;gap:3px;align-items:flex-end;height:20px}
+.music-bar{width:3px;background:white;border-radius:3px;animation:musicBounce 1s ease-in-out infinite}
+.music-bar:nth-child(2){animation-delay:.2s}
+.music-bar:nth-child(3){animation-delay:.4s}
+@keyframes musicBounce{0%,100%{height:4px}50%{height:16px}}
+
+/* ENDING SURPRISE */
+.ending{
+  background:linear-gradient(135deg,#1a0a10 0%,#3d0f22 50%,#1a0a10 100%);
+  color:white;padding:6rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+.ending-stars{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:1;transform:scale(1.3)}}
+.ending h2{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,4vw,3rem);margin-bottom:1.5rem;line-height:1.4}
+.ending p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.1rem;opacity:.85;max-width:600px;margin:0 auto 2rem;line-height:1.8}
+.ending-sig{font-family:'Dancing Script',cursive;font-size:2.5rem;color:var(--rose)}
+
+/* FLOATING PHOTOS */
+.floating-photos{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.float-photo{
+  position:absolute;font-size:2.5rem;
+  animation:floatPhoto linear infinite;opacity:.25;
+}
+@keyframes floatPhoto{
+  0%{transform:translateY(110vh) rotate(-10deg)}
+  100%{transform:translateY(-10vh) rotate(10deg)}
+}
+
+/* SCROLLED REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .nav-links{display:none}
+  .quiz-options{grid-template-columns:1fr}
+  .countdown-box{min-width:70px;padding:1rem}
+  .countdown-num{font-size:2rem}
+  .cards-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* PARALLAX BG */
+.parallax-bg{
+  background-attachment:fixed;
+  background-image:radial-gradient(circle at 20% 20%, rgba(232,82,122,.05) 0%, transparent 50%),
+  radial-gradient(circle at 80% 80%, rgba(201,168,76,.05) 0%, transparent 50%);
+}
+
+/* SECTION SEPARATOR */
+.separator{text-align:center;font-size:2rem;padding:1rem;color:var(--rose);letter-spacing:.5rem}
+
+.bg-rose{background:linear-gradient(180deg,var(--rose-light) 0%,var(--cream) 100%)}
+.bg-gold{background:linear-gradient(180deg,var(--gold-light) 0%,var(--cream) 100%)}
+
+/* Love letters collection */
+.love-letters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.love-letter-item{
+  background:var(--white);border:1px solid var(--rose-light);border-radius:14px;
+  padding:1.5rem;cursor:pointer;transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.love-letter-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--rose),var(--gold));
+}
+.love-letter-item:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(232,82,122,.15)}
+.letter-item-title{font-family:'Dancing Script',cursive;font-size:1.3rem;color:var(--rose);margin-bottom:.5rem}
+.letter-item-preview{font-size:.85rem;color:var(--mid);font-style:italic;line-height:1.5}
+.letter-modal-overlay{
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,.7);z-index:2000;display:none;
+  align-items:center;justify-content:center;padding:1rem;
+}
+.letter-modal-overlay.open{display:flex}
+.letter-modal{
+  background:var(--cream);border-radius:20px;padding:2.5rem;
+  max-width:500px;width:100%;max-height:80vh;overflow-y:auto;
+  position:relative;
+}
+.letter-modal-close{
+  position:absolute;top:1rem;right:1rem;
+  background:var(--rose);color:white;border:none;
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;
+}
+.letter-modal h3{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose);margin-bottom:1rem}
+.letter-modal p{font-family:'Playfair Display',serif;font-style:italic;line-height:1.9;color:var(--mid)}
+
+/* TABS */
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab-btn{
+  background:transparent;border:1px solid var(--rose-light);
+  padding:.5rem 1.2rem;border-radius:20px;cursor:pointer;font-size:.85rem;
+  color:var(--mid);transition:all .3s;
+}
+.tab-btn.active{background:var(--rose);color:white;border-color:var(--rose)}
+</style>
+</head>
+<body>
+<!-- CANVAS HEARTS RAIN -->
+<canvas id="hearts-canvas"></canvas>
+
+<!-- FLOATING PHOTOS -->
+<div class="floating-photos" id="floating-photos"></div>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- LETTER MODAL -->
+<div class="letter-modal-overlay" id="letter-modal-overlay">
+  <div class="letter-modal">
+    <button class="letter-modal-close" onclick="closeLetterModal()">✕</button>
+    <h3 id="modal-title"></h3>
+    <p id="modal-body"></p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo">❤️ atayabirthday </div>
+  <ul class="nav-links">
+    <li><a href="#countdown">Countdown</a></li>
+    <li><a href="#letter">Surat</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#gift">Hadiah</a></li>
+    <li><a href="#secret">Rahasia</a></li>
+  </ul>
+  <button class="dark-toggle" onclick="toggleDark()">🌙 Mode</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-petals" id="petals"></div>
+  <span class="hero-subtitle">🌹 Hari Spesialmu 🌹</span>
+  <h1 class="hero-title">HAPPY BIRTHDAY<br><span id="hero-name">Sayangku</span></h1>
+  <p class="hero-date" id="hero-birthdate">✨ 06-09-06 Hari Yang Paling Indah ✨</p>
+  <p class="typing-text"><span id="typing-el"></span><span class="cursor"></span></p>
+  <div class="scroll-hint"><span>⬇️</span></div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section" id="countdown">
+  <h2>⏳ Countdown Hari Spesial</h2>
+  <p id="countdown-sub">Menghitung detik demi detik untuk harimu...</p>
+  <div class="countdown-grid">
+    <div class="countdown-box"><div class="countdown-num" id="cd-days">--</div><div class="countdown-label">Hari</div></div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-label">Jam</div></div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-mins">--</div><div class="countdown-label">Menit</div></div>
+    <div class="countdown-box"><div class="countdown-num" id="cd-secs">--</div><div class="countdown-label">Detik</div></div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section style="background:var(--pink-soft);padding:5rem 2rem" id="letter">
+  <div class="section" style="padding:0;max-width:800px">
+    <span class="section-tag">💌 Untuk Kamu</span>
+    <h2 class="section-title">Surat <em>Cinta</em> Untukmu</h2>
+    <div class="divider"></div>
+    <div class="letter-container" id="love-letter">
+      <p class="letter-para"> haloo my handsome, my love, my world! 💫✨🤍
+  <p class="letter-para">i don't know if you'll get bored or not with my long words, i hope not! i hope you always like me give this, i want to hug you on your birthday, i want to say.... 
+happy birthday to u cintakuu! selamat bertambah usiiaa bb, di umur yang ke 19 inii aku berdoa semoga kamu selalu dalam lindungan Allah Swt. selaluu sehatt, selaluu baikk, dan menjadi seseorang yang selalu ingin tumbuh menjadi lebih baikk. jadi pribadi yang lebih baik buat diri sendirii dan orang lainn yaa bb.
+ ternyata ngga kerasa yaa kitaa uda 2 tahunn bersamaa! dua tahunn kitaa merayakann barengg dann memperbaiki hubungan terus meneruss, and hopefully it will always be like that, it will never leave my life again cintakuu🤍🤍
+my wish for you on your birthday, whatever you ask may you receive, whatever you are looking for may you find it, whatever you want may it be fulfilled on your birthday, I hope you will walk on this journey knowing that you are mine baby, I hope even if things sometimes don't go your way you won't stop trying, you won't give up on yourself and in your last days, I hope you will remind yourself From this word "you deserve better, you deserve to be loved and celebrated in any way!! I really hope and pray for you, may you continue to be given health, abundance, surrounded by good and useful people, my love✨
+aku akan jadi seseorang yang selalu bangga sama kamu, sama perjalanan kamu, sama semuaa yg kamuu lakuinn. aku akan selalu support keinginan kamuu, hobi kamuu, dan hal lain yg kamuu lagii tekuninn. aku akan selalu disini nemenin kamuu, percayalah ituu. kalo kamu butuhin orang buat hal "apapun" kabarin aku okay? aku akan selalu ada
+buat kamuu dimanapun dan kapanpunn, i will always endeavour for that
+ honey if you feel your world feels heavy, i'm here who can make a little joy and tranquillity for you dear, i will continue to be here to accompany you, be a place to complain to you, your story, to be a home that is not in the form of a house 🏡
+ terimakasii sudah menemanii aku darii 2024 sayangg, kitaa lanjut ke tahunn tahun berikutnyaa sampee selamanya yaa bb? kitaa selalu rayakann ulang ta...
+
+
+ 🌹</p>
+      <div class="letter-sig">Dengan sepenuh cinta ❤️</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section style="padding:5rem 2rem" id="gallery">
+  <div class="section" style="padding:0">
+    <span class="section-tag">📸 </span>
+    <div class="divider"></div>
+    <div class="gallery-wrapper">
+      <div class="gallery-slide active" id="gs-0">
+     <img src="poster.jpg" alt="Foto 1">
+    </div>
+      <div class="gallery-slide" id="gs-1">
+        <img src="ATAYA3.jpg" alt="foto 2">
+       </div>
+      <div class="gallery-slide" id="gs-2">
+        <img src="kicik.jpg"alt="foto 3">
+      </div>
+      <div class="gallery-slide" id="gs-3">
+        <img src="kicik1.jpg"alt="foto 4">
+      </div>
+      <div class="gallery-slide" id="gs-4">
+        <img src="ATAYA1.jpg" alt="foto 5">
+      </div>
+    </div>
+    <div class="gallery-btns">
+      <button class="gallery-btn" onclick="changeSlide(-1)">◀</button>
+      <button class="gallery-btn" onclick="changeSlide(1)">▶</button>
+    </div>
+    <div class="gallery-nav" id="gallery-nav"></div>
+  </div>
+</section>
+
+
+
+<!-- QUIZ -->
+<section style="padding:5rem 2rem" id="quiz">
+  <div class="section" style="padding:0;max-width:700px">
+    <span class="section-tag">🧠 Quiz Cinta</span>
+    <h2 class="section-title">Seberapa Kenal <em>Aku?</em></h2>
+    <div class="divider"></div>
+    <div class="quiz-container">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress"></div></div>
+      <div id="quiz-content">
+        <div class="quiz-q-num" id="q-num">Pertanyaan 1 dari 10</div>
+        <div class="quiz-question" id="q-text"></div>
+        <div class="quiz-options" id="q-options"></div>
+      </div>
+      <div class="quiz-score-display" id="quiz-score" style="display:none">
+        <div class="quiz-score-num" id="score-num">0/10</div>
+        <p style="color:var(--mid);margin:.5rem 0 1.5rem;font-family:'Playfair Display',serif;font-style:italic" id="score-msg"></p>
+        <button class="alasan-btn" style="background:var(--rose);color:white" onclick="resetQuiz()">Coba Lagi 🔄</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 100 ALASAN -->
+<section style="background:var(--pink-soft);padding:5rem 2rem" id="alasan">
+  <div class="section" style="padding:0">
+    <span class="section-tag">💝 Untukmu</span>
+    <h2 class="section-title">100 Alasan <em>Aku Sayang Kamu</em></h2>
+    <div class="divider"></div>
+    <div class="alasan-box">
+      <div class="alasan-num" id="alasan-num"># --</div>
+      <div class="alasan-text" id="alasan-text">Tekan tombol di bawah untuk melihat alasan...</div>
+      <button class="alasan-btn" onclick="showAlasan()">💕 Alasan Berikutnya</button>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE METER + GIFT -->
+<section style="padding:5rem 2rem" id="love">
+  <div class="section" style="padding:0">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:3rem">
+      <!-- LOVE METER -->
+      <div class="reveal">
+        <span class="section-tag">💗 Cinta Kita</span>
+        <h2 class="section-title" style="font-size:1.8rem">Love <em>Meter</em></h2>
+        <div class="divider"></div>
+        <div class="love-meter-wrap">
+          <div class="love-pct" id="love-pct">0%</div>
+          <div class="love-bar-bg"><div class="love-bar-fill" id="love-bar"></div></div>
+          <p style="font-style:italic;color:var(--mid);margin-top:1rem;font-family:'Playfair Display',serif">"Cintaku untukmu tidak terukur... tapi kalau bisa diukur, pasti lebih dari 100%!"</p>
+          <button class="alasan-btn" style="background:var(--rose);color:white;margin-top:1rem" onclick="animateLoveMeter()">💖 Ukur Cinta Kita!</button>
+        </div>
+      </div>
+      <!-- GIFT BOX -->
+      <div class="reveal" id="gift">
+        <span class="section-tag">🎁 Kejutan</span>
+        <h2 class="section-title" style="font-size:1.8rem">Gift Box <em>Surprise</em></h2>
+        <div class="divider"></div>
+        <div class="gift-area">
+          <div class="gift-box" id="gift-box" onclick="openGift()">🎁</div>
+          <p style="color:var(--mid);font-style:italic;font-size:.9rem">Klik untuk membuka hadiah spesial...</p>
+          <div class="gift-message" id="gift-message">
+            <p>APAYAA...INI AJA DEH...</p>
+            <div class="gift-message" id="gift-message"></div>
+            <p>🌹 Hadiah terbaikku untukmu adalah... seluruh hatiku, setiap hari, tanpa syarat. Aku berjanji untuk selalu ada — di hari-hari cerah maupun hujanmu. Selamat ulang tahun, cintaku! 💕</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL BOUQUET -->
+<section style="background:var(--pink-soft);padding:5rem 2rem" id="bouquet">
+  <div class="section" style="padding:0;text-align:center">
+    <span class="section-tag">🌺 Untukmu</span>
+    <h2 class="section-title">Virtual <em>Bouquet</em></h2>
+    <div class="divider" style="margin:1rem auto 2rem"></div>
+    <div class="bouquet-display" id="bouquet-display">🌹🌷🌸💐🌺</div>
+    <p style="font-style:italic;color:var(--mid);margin:.5rem 0 1.5rem;font-family:'Playfair Display',serif">Pilih buket favoritmu!</p>
+    <div class="bouquet-btns">
+      <button class="bouquet-btn active" onclick="setBouquet('🌹🌷🌸💐🌺',this)">Semua Bunga</button>
+      <button class="bouquet-btn" onclick="setBouquet('🌹🌹🌹🌹🌹',this)">Mawar Merah</button>
+      <button class="bouquet-btn" onclick="setBouquet('🌷🌷🌷🌷🌷',this)">Tulip</button>
+      <button class="bouquet-btn" onclick="setBouquet('🌸🌸🌸🌸🌸',this)">Sakura</button>
+      <button class="bouquet-btn" onclick="setBouquet('💐💐💐💐💐',this)">Bouquet</button>
+      <button class="bouquet-btn" onclick="setBouquet('🌺🌺🌺🌺🌺',this)">Bunga Mekar</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- WISH TREE -->
+<section style="padding:5rem 2rem" id="wish">
+  <div class="section" style="padding:0">
+    <span class="section-tag">🌳 Harapan Kita</span>
+    <h2 class="section-title">Wish <em>Tree</em></h2>
+    <div class="divider"></div>
+    <div class="wish-tree-container">
+      <div style="font-size:6rem;animation:bouquetFloat 4s ease-in-out infinite">🌳</div>
+      <div class="wish-input-row">
+        <input class="wish-input" id="wish-input" placeholder="Tuliskan harapan dan doamu..." maxlength="80">
+        <button class="wish-btn" onclick="addWish()">🌟 Tambah</button>
+      </div>
+      <div class="wishes-grid" id="wishes-grid"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ENDING -->
+<section class="ending" id="ending">
+  <div class="ending-stars" id="ending-stars"></div>
+  <div style="position:relative;z-index:1">
+    <div style="font-size:4rem;margin-bottom:1rem;animation:heartbeat 1.5s ease-in-out infinite">❤️</div>
+    <h2>"Terima kasih sudah menjadi bagian<br>terindah dalam hidupku."</h2>
+    <p>"Every day with you is a blessing that I never take for granted. You are the light in my darkness, the calm in my storm, and the home in my journey."💙✨.</p>
+    <p style="margin-top:1rem">Selamat ulang tahun, Sayangku. 🌹</p>
+    <p>"May this year bring you endless happiness, good health, and a love without limits." ❤️🎂✨</p>
+    <div class="ending-sig" style="margin-top:2rem">With all my love💙</div>
+    <button onclick="launchConfetti()" style="margin-top:2rem;background:var(--rose);color:white;border:none;padding:1rem 2.5rem;border-radius:30px;cursor:pointer;font-size:1rem;font-weight:700;transition:all .3s" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">🎉 Rayakan Bersama!</button>
+  </div>
+</section>
+
+<script>
+// ============ CONFIG ============
+const CONFIG = {
+  name: "Sayangku",
+  birthdayMonth: 6, // Juni
+  birthdayDay: 15,
+  startYear: 2022,
+  secretCode: "1508"
+};
+
+// ============ DARK MODE ============
+function toggleDark(){document.body.classList.toggle('dark')}
+
+// ============ HEART RAIN ============
+const canvas = document.getElementById('hearts-canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
+const hearts = Array.from({length:30},()=>({
+  x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+  size:Math.random()*20+10,speed:Math.random()*1+.5,
+  opacity:Math.random()*.5+.1,swing:Math.random()*2-1
+}));
+function drawHeart(x,y,size,op){
+  ctx.save();ctx.globalAlpha=op;ctx.fillStyle='#e8527a';
+  ctx.beginPath();
+  ctx.moveTo(x,y+size*.3);
+  ctx.bezierCurveTo(x,y,x-size*.5,y,x-size*.5,y+size*.3);
+  ctx.bezierCurveTo(x-size*.5,y+size*.6,x,y+size*.9,x,y+size);
+  ctx.bezierCurveTo(x,y+size*.9,x+size*.5,y+size*.6,x+size*.5,y+size*.3);
+  ctx.bezierCurveTo(x+size*.5,y,x,y,x,y+size*.3);
+  ctx.fill();ctx.restore();
+}
+let t=0;
+function animHearts(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  t+=.01;
+  hearts.forEach(h=>{
+    h.y+=h.speed;h.x+=Math.sin(t+h.swing)*.5;
+    if(h.y>canvas.height+50){h.y=-50;h.x=Math.random()*canvas.width}
+    drawHeart(h.x,h.y,h.size,h.opacity);
+  });
+  requestAnimationFrame(animHearts);
+}
+animHearts();
+
+// ============ FLOATING PHOTOS ============
+const floatContainer=document.getElementById('floating-photos');
+const floatEmojis=['🌹','💕','✨','🌸','💌','🎀','🌷','💖'];
+floatEmojis.forEach((e,i)=>{
+  const el=document.createElement('div');
+  el.className='float-photo';el.textContent=e;
+  el.style.left=Math.random()*100+'%';
+  el.style.animationDuration=(15+Math.random()*20)+'s';
+  el.style.animationDelay=(Math.random()*20)+'s';
+  el.style.fontSize=(1.5+Math.random()*2)+'rem';
+  floatContainer.appendChild(el);
+});
+
+// ============ HERO PETALS ============
+const petalsContainer=document.getElementById('petals');
+for(let i=0;i<15;i++){
+  const p=document.createElement('div');
+  p.className='petal';p.textContent=['🌸','🌺','🌷','✿','❀'][Math.floor(Math.random()*5)];
+  p.style.left=Math.random()*100+'%';
+  p.style.animationDuration=(5+Math.random()*10)+'s';
+  p.style.animationDelay=(Math.random()*10)+'s';
+  p.style.fontSize=(.8+Math.random()*.8)+'rem';
+  petalsContainer.appendChild(p);
+}
+
+// ============ TYPING ANIMATION ============
+document.getElementById('hero-name').textContent=CONFIG.name;
+const messages=[
+  "Kamu adalah alasan aku tersenyum setiap pagi...",
+  "Setiap hari bersamamu adalah hadiah...",
+  "Cintaku untukmu tak terbatas waktu...",
+  "Selamat ulang tahun, belahan jiwaku...",
+  "Kamu sempurna di mataku..."
+];
+let msgIdx=0,charIdx=0,isDeleting=false;
+const typingEl=document.getElementById('typing-el');
+function type(){
+  const cur=messages[msgIdx];
+  typingEl.textContent=isDeleting?cur.slice(0,charIdx-1):cur.slice(0,charIdx+1);
+  isDeleting?charIdx--:charIdx++;
+  if(!isDeleting&&charIdx===cur.length){setTimeout(()=>{isDeleting=true;type()},2500);return}
+  if(isDeleting&&charIdx===0){isDeleting=false;msgIdx=(msgIdx+1)%messages.length}
+  setTimeout(type,isDeleting?50:80);
+}
+type();
+
+// ============ COUNTDOWN ============
+function updateCountdown(){
+  const now=new Date();
+  let bday=new Date(now.getFullYear(),CONFIG.birthdayMonth-1,CONFIG.birthdayDay);
+  if(now>bday)bday=new Date(now.getFullYear()+1,CONFIG.birthdayMonth-1,CONFIG.birthdayDay);
+  const diff=bday-now;
+  if(diff<=0){
+    document.getElementById('countdown-sub').textContent='🎉 SELAMAT ULANG TAHUN! 🎉';
+    ['days','hours','mins','secs'].forEach(id=>document.getElementById('cd-'+id).textContent='00');
+    launchConfetti();return;
+  }
+  const days=Math.floor(diff/(1000*60*60*24));
+  const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const mins=Math.floor((diff%(1000*60*60))/(1000*60));
+  const secs=Math.floor((diff%(1000*60))/1000);
+  document.getElementById('cd-days').textContent=String(days).padStart(2,'0');
+  document.getElementById('cd-hours').textContent=String(hours).padStart(2,'0');
+  document.getElementById('cd-mins').textContent=String(mins).padStart(2,'0');
+  document.getElementById('cd-secs').textContent=String(secs).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+// ============ CONFETTI ============
+function launchConfetti(){
+  const colors=['#e8527a','#c9a84c','#f06292','#ff8a80','#ffd54f','#a5d6a7'];
+  const container=document.getElementById('confetti');
+  for(let i=0;i<100;i++){
+    const piece=document.createElement('div');
+    piece.className='confetti-piece';
+    piece.style.left=Math.random()*100+'%';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.width=(6+Math.random()*6)+'px';
+    piece.style.height=(6+Math.random()*6)+'px';
+    piece.style.borderRadius=Math.random()>.5?'50%':'2px';
+    piece.style.animationDelay=Math.random()*2+'s';
+    piece.style.animationDuration=(3+Math.random()*3)+'s';
+    container.appendChild(piece);
+    setTimeout(()=>piece.remove(),6000);
+  }
+}
+
+// ============ GALLERY ============
+let curSlide=0;const numSlides=5;
+function buildGalleryNav(){
+  const nav=document.getElementById('gallery-nav');
+  for(let i=0;i<numSlides;i++){
+    const dot=document.createElement('div');
+    dot.className='gallery-dot'+(i===0?' active':'');
+    dot.onclick=()=>goSlide(i);
+    nav.appendChild(dot);
+  }
+}
+function goSlide(n){
+  document.getElementById('gs-'+curSlide).classList.remove('active');
+  document.querySelectorAll('.gallery-dot')[curSlide].classList.remove('active');
+  curSlide=(n+numSlides)%numSlides;
+  document.getElementById('gs-'+curSlide).classList.add('active');
+  document.querySelectorAll('.gallery-dot')[curSlide].classList.add('active');
+}
+function changeSlide(d){goSlide(curSlide+d)}
+buildGalleryNav();
+setInterval(()=>changeSlide(1),4000);
+
+// Add color backgrounds to slides
+const slideColors=[
+  'linear-gradient(135deg,#fce4ec,#f8bbd9)','linear-gradient(135deg,#fce4ec,#f48fb1)',
+  'linear-gradient(135deg,#e3f2fd,#bbdefb)','linear-gradient(135deg,#fff3e0,#ffe0b2)',
+  'linear-gradient(135deg,#e8f5e9,#c8e6c9)'
+];
+for(let i=0;i<numSlides;i++)document.getElementById('gs-'+i).style.background=slideColors[i];
+
+// ============ LETTER REVEAL ============
+function checkLetter(){
+  document.querySelectorAll('.letter-para').forEach((p,i)=>{
+    const rect=p.getBoundingClientRect();
+    if(rect.top<window.innerHeight-50)p.classList.add('visible');
+  });
+}
+window.addEventListener('scroll',checkLetter);
+
+// ============ SCROLL REVEAL ============
+function checkReveal(){
+  document.querySelectorAll('.reveal,.timeline-item').forEach(el=>{
+    const rect=el.getBoundingClientRect();
+    if(rect.top<window.innerHeight-80)el.classList.add('visible');
+  });
+}
+window.addEventListener('scroll',checkReveal);checkReveal();
+
+// ============ QUIZ ============
+const quizData=[
+  {q:"Apa warna favoritku?",opts:["Biru","Merah","Hijau","Ungu"],ans:0},
+  {q:"Makanan favoritku adalah?",opts:["Mie Ayam","Nasi Padang","Pizza","Sushi"],ans:1},
+  {q:"Hal apa yang paling aku suka dari kamu?",opts:["Senyumanmu","Matamu","Caramu bicara","Semua hal tentangmu"],ans:3},
+  {q:"Lagu apa yang selalu mengingatkanku padamu?",opts:["Aku Cinta Kamu","Perfect","All of Me","A Thousand Years"],ans:3},
+  {q:"Tempat kenangan pertama kita adalah?",opts:["Kafe","Mall","Taman","Pantai"],ans:0},
+  {q:"Apa yang paling aku suka lakukan bersama?",opts:["Nonton Film","Jalan-jalan","Makan bersama","Semua di atas"],ans:3},
+  {q:"Kapan pertama kali aku mengatakan sayang?",opts:["Hari pertama","Minggu pertama","Bulan pertama","Setelah lama"],ans:2},
+  {q:"Apa kata-kata yang sering aku ucapkan?",opts:["Aku rindu","Aku sayang kamu","Kamu cantik/tampan","Semua di atas"],ans:3},
+  {q:"Mimpi terbesar kita berdua adalah?",opts:["Keliling dunia","Rumah sendiri","Keluarga bahagia","Semua impian itu"],ans:3},
+  {q:"Apa yang membuat hubungan kita spesial?",opts:["Kepercayaan","Kejujuran","Cinta tulus","Semua hal itu"],ans:3}
+];
+let qIdx=0,score=0,answered=false;
+function loadQuestion(){
+  const q=quizData[qIdx];
+  document.getElementById('q-num').textContent=`Pertanyaan ${qIdx+1} dari ${quizData.length}`;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('quiz-progress').style.width=((qIdx/quizData.length)*100)+'%';
+  const opts=document.getElementById('q-options');
+  opts.innerHTML='';
+  q.opts.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='quiz-opt';btn.textContent=opt;
+    btn.onclick=()=>answerQuiz(i,btn,q.ans);
+    opts.appendChild(btn);
+  });
+  answered=false;
+}
+function answerQuiz(idx,btn,correct){
+  if(answered)return;answered=true;
+  if(idx===correct){btn.classList.add('correct');score++}else{
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+  }
+  setTimeout(()=>{
+    qIdx++;
+    if(qIdx<quizData.length)loadQuestion();
+    else showQuizScore();
+  },1200);
+}
+function showQuizScore(){
+  document.getElementById('quiz-content').style.display='none';
+  document.getElementById('quiz-score').style.display='block';
+  document.getElementById('score-num').textContent=score+'/'+quizData.length;
+  const msgs=['Masih perlu belajar lebih banyak tentangku 😄','Lumayan! Kamu cukup mengenalku 💕','Kamu hampir sempurna! Sangat mengenalku ❤️','SEMPURNA! Kamu benar-benar mengenalku dengan hati 💖'];
+  document.getElementById('score-msg').textContent=msgs[Math.floor(score/quizData.length*3.99)];
+  document.getElementById('quiz-progress').style.width='100%';
+}
+function resetQuiz(){
+  qIdx=0;score=0;
+  document.getElementById('quiz-content').style.display='block';
+  document.getElementById('quiz-score').style.display='none';
+  loadQuestion();
+}
+loadQuestion();
+
+// ============ 100 ALASAN ============
+const alasanList=[
+  "Senyumanmu yang selalu membuatku lupa semua masalah","Caramu tertawa yang membuat dunia terasa lebih cerah",
+  "Matamu yang berbicara lebih banyak dari kata-kata","Ketulusanmu dalam mencintaiku apa adanya",
+  "Kamu selalu tahu kapan aku butuh pelukan","Cara kamu mendengarkanku dengan penuh perhatian",
+  "Kamu membuat aku menjadi versi terbaik diriku","Kecerdasanmu yang selalu membuatku kagum",
+  "Kamu selalu ada di saat aku membutuhkanmu","Kesetiaan dan kepercayaanmu kepadaku",
+  "Cara kamu menyebutkan namaku yang membuat jantungku berdegup","Peruatianmu pada hal-hal kecil yang bermakna",
+  "Kamu mengajarkanku arti kesabaran","Tawamu yang menular dan membahagiakanku",
+  "Cara kamu memelukku membuat semua baik-baik saja","Kamu adalah sahabat terbaik sekaligus cinta hidupku",
+  "Kamu selalu mendukung mimpi-mimpiku","Keberanianmu menghadapi hidup yang membuatku kagum",
+  "Kamu membuat hari-hari biasa menjadi luar biasa","Caramu peduli pada orang-orang di sekitarmu",
+  "Kamu tidak pernah menyerah padaku","Mata ceriamu ketika kamu bahagia",
+  "Cara kamu bercerita dengan penuh semangat","Kamu selalu ingat hal-hal kecil yang aku ceritakan",
+  "Kamu membuat rumah terasa seperti surga","Kelembutanmu yang selalu menyentuh hatiku",
+  "Cara kamu menghadapi masalah dengan tenang","Senyumanmu adalah obat terbaik dalam hidupku",
+  "Kamu mengisi setiap kekosongan dalam hatiku","Kamu membuatku percaya pada keajaiban cinta",
+  "Caramu mencintaiku penuh dan tanpa syarat","Kehangatanmu yang selalu aku rindukan",
+  "Kamu adalah rumah yang selalu ingin aku pulangi","Tawamu adalah musik terindah yang pernah kudengar",
+  "Cara kamu menjaga perasaanku","Kamu membuat hari hujan terasa indah",
+  "Ketulusanmu yang tidak pernah berubah","Kamu percaya padaku saat aku meragukan diri sendiri",
+  "Cara kamu membuatku merasa istimewa setiap hari","Kamu adalah alasan aku bersyukur setiap pagi",
+  "Kamu hadir dan itu sudah lebih dari cukup","Caramu tersenyum malu-malu yang menggemaskan",
+  "Kamu mengajarkanku bahwa cinta itu indah","Kegigihanmu mengejar hal-hal yang kamu impikan",
+  "Cara kamu memperlakukan orang lain dengan baik","Kamu adalah yang terbaik yang pernah ada dalam hidupku",
+  "Cara kamu membuatku merasa aman","Kamu tidak pernah membuatku merasa sendirian",
+  "Kamu adalah teman perjalanan hidupku yang sempurna","Caramu menghiburku di hari-hari terburukku",
+  "Kamu selalu membuat hal-hal biasa menjadi istimewa","Matamu berbinar saat membicarakan hal yang kamu cintai",
+  "Cara kamu menganggap serius perasaanku","Kamu selalu jujur bahkan ketika itu sulit",
+  "Cara kamu bertumbuh menjadi lebih baik setiap hari","Kamu tidak takut untuk menunjukkan kelemahanmu padaku",
+  "Cara kamu mencintaiku di hari-hari terburukku","Kamu adalah cahaya dalam gelap hidupku",
+  "Cara kamu menggenggam tanganku saat aku takut","Kamu membuat setiap momen terasa berharga",
+  "Keberanianmu untuk bermimpi besar","Cara kamu melihatku seolah aku sempurna",
+  "Kamu menjagaku bahkan ketika aku bilang baik-baik saja","Cara kamu mengingat hal-hal terkecil tentangku",
+  "Kamu adalah alasan aku percaya pada keindahan hidup","Cara kamu berdiri di sisiku saat masa sulit",
+  "Kamu mengajarkanku untuk mencintai diriku sendiri","Cara kamu membuatku tertawa bahkan di hari terburuk",
+  "Kamu adalah inspirasiku setiap hari","Cara kamu merawat orang-orang yang kamu sayang",
+  "Kamu membuat aku ingin menjadi orang yang lebih baik","Cara kamu percaya pada kemampuanku",
+  "Kamu adalah kebahagiaanku yang tidak perlu alasan","Cara kamu hadir sepenuhnya saat bersamaku",
+  "Kamu membuat perjalanan hidup ini lebih berarti","Cara kamu mencintai dengan segenap hatimu",
+  "Kamu adalah ketenangan dalam badai hidupku","Cara kamu selalu ada tanpa diminta",
+  "Kamu membuat setiap hari terasa seperti petualangan","Cara kamu berkomitmen pada hal-hal yang kamu janjikan",
+  "Kamu adalah alasan hatiku selalu penuh","Cara kamu memperjuangkan kita berdua",
+  "Kamu adalah segalanya yang pernah aku doakan","Cara kamu mencintaiku apa adanya",
+  "Kamu membuat hidupku jauh lebih berwarna","Cara kamu hadir saat aku butuh teman cerita",
+  "Kamu adalah puzzle yang melengkapi hidupku","Cara kamu selalu mencari yang terbaik untukku",
+  "Kamu mengajarkanku bahwa kebersamaan adalah kekuatan","Cara kamu membuatku percaya bahwa besok akan lebih baik",
+  "Kamu adalah anugrah terbesar dalam hidupku","Cara kamu selalu ada dan tidak pernah menyerah",
+  "Kamu membuat setiap hari layak untuk dijalani","Caramu yang sederhana namun begitu berarti bagiku",
+  "Kamu adalah cinta sejatiku — kemarin, hari ini, dan selamanya"
+];
+let alasanUsed=[];
+function showAlasan(){
+  if(alasanUsed.length===alasanList.length)alasanUsed=[];
+  let idx;do{idx=Math.floor(Math.random()*alasanList.length)}while(alasanUsed.includes(idx));
+  alasanUsed.push(idx);
+  document.getElementById('alasan-num').textContent=`# ${alasanUsed.length} dari 100`;
+  const el=document.getElementById('alasan-text');
+  el.style.opacity=0;
+  setTimeout(()=>{el.textContent=alasanList[idx];el.style.transition='opacity .5s';el.style.opacity=1},200);
+}
+showAlasan();
+
+// ============ LOVE METER ============
+let loveAnimated=false;
+function animateLoveMeter(){
+  loveAnimated=false;
+  const bar=document.getElementById('love-bar');
+  const pct=document.getElementById('love-pct');
+  bar.style.width='0';pct.textContent='0%';
+  let n=0;
+  const interval=setInterval(()=>{
+    n+=2;if(n>100){n=100;clearInterval(interval);launchConfetti()}
+    bar.style.width=n+'%';
+    pct.textContent=n+'%';
+  },30);
+}
+function checkLoveMeter(){
+  if(loveAnimated)return;
+  const bar=document.getElementById('love-bar');
+  const rect=bar.getBoundingClientRect();
+  if(rect.top<window.innerHeight){loveAnimated=true;animateLoveMeter()}
+}
+window.addEventListener('scroll',checkLoveMeter);
+
+// ============ GIFT BOX ============
+function openGift(){
+  const box=document.getElementById('gift-box');
+  box.classList.add('opened');
+  setTimeout(()=>{
+    box.style.display='none';
+    document.getElementById('gift-message').classList.add('show');
+    launchConfetti();
+  },500);
+}
+
+// ============ BOUQUET ============
+function setBouquet(emojis,btn){
+  document.querySelectorAll('.bouquet-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('bouquet-display').textContent=emojis;
+}
+
+// ============ MEMORY CARDS ============
+const memoryData=[
+  {front:'🌅',back:'Sore pertama kita duduk bersama, menonton matahari tenggelam...'},
+  {front:'☕',back:'Kopi di pagi hari selalu terasa lebih manis bersamamu...'},
+  {front:'🎬',back:'Film yang kita tonton bersama — aku lebih banyak memandangmu...'},
+  {front:'🌧️',back:'Hujan deras di luar, tapi di sisimu terasa hangat...'},
+  {front:'🎶',back:'Lagu itu selalu membuatku mengingatmu, ke mana pun aku pergi...'},
+  {front:'🌃',back:'Malam bintang pertama kita, berbicara tentang segalanya...'},
+  {front:'🍜',back:'Makan malam sederhana yang terasa seperti perjamuan mewah bersamamu...'},
+  {front:'📱',back:'Pesan pertamamu membuatku tersenyum sepanjang malam...'},
+];
+const grid=document.getElementById('memory-cards-grid');
+memoryData.forEach(m=>{
+  const card=document.createElement('div');
+  card.className='memory-card';
+  card.innerHTML=`<div class="card-inner"><div class="card-face card-front">${m.front}</div><div class="card-face card-back">${m.back}</div></div>`;
+  card.onclick=()=>card.classList.toggle('flipped');
+  grid.appendChild(card);
+});
+
+// ============ LOVE LETTERS COLLECTION ============
+const loveLetters=[
+  {title:'Surat Pertama',preview:'Ketika pertama kali aku melihatmu...',body:'Ketika pertama kali aku melihatmu, ada sesuatu yang berbeda. Jantungku berdetak lebih cepat dari biasanya, dan untuk pertama kalinya dalam waktu lama, aku merasa hidup. Aku tidak tahu bahwa hari itu akan menjadi awal dari cerita terindah dalam hidupku. Terima kasih telah hadir, terima kasih telah memilihku.'},
+  {title:'Surat di Hari Rindu',preview:'Ada hari-hari ketika rindu begitu berat...',body:'Ada hari-hari ketika rindu begitu berat hingga aku tidak tahu harus bagaimana. Aku rindu senyumanmu, suara tawamu, hangatnya pelukanmu. Di hari-hari seperti itu, aku membaca pesan-pesanmu lama dan rasanya semua jadi lebih baik. Kamu adalah obat paling ampuh untuk semua lukaku.'},
+  {title:'Surat untuk Masa Depan',preview:'Aku membayangkan kita di masa depan...',body:'Aku membayangkan kita di masa depan — mungkin duduk di teras rumah kita, menonton sore bersama, atau sekadar diam dan merasakan kehadiran satu sama lain. Aku ingin menua bersamamu. Aku ingin setiap cerita dalam hidupku selalu bersamamu. Dan di masa depan itu, aku akan tetap jatuh cinta padamu setiap hari.'},
+  {title:'Surat di Hari Ulang Tahunmu',preview:'Hari ini aku ingin mengucapkan...',body:'Hari ini, di hari ulang tahunmu yang paling aku nantikan, aku ingin kamu tahu betapa berharganya dirimu. Bukan hanya bagimu, tapi bagi semua yang beruntung mengenalmu, dan terutama bagiku — orang yang paling bersyukur karena mencintaimu. Selamat ulang tahun, sayangku. Semoga tahun ini dipenuhi semua hal indah yang kamu layak dapatkan.'},
+  {title:'Surat Permintaan Maaf',preview:'Ada kalanya aku tidak sempurna...',body:'Ada kalanya aku tidak sempurna. Ada saat-saat aku menyakiti hatimu tanpa sengaja, saat aku tidak cukup peka, atau saat aku tidak hadir di saat kamu butuh aku. Untuk semua itu, aku minta maaf dari lubuk hati terdalam. Kamu layak mendapatkan yang terbaik, dan aku berjanji untuk terus berusaha menjadi yang terbaik untukmu.'},
+  {title:'Surat Terakhir — Untuk Selamanya',preview:'Kalau aku boleh memilih satu hal...',body:'Kalau aku boleh memilih satu hal untuk dibawa seumur hidup, aku akan memilih cintamu. Bukan ketenaran, bukan kekayaan, bukan kesuksesan — hanya cintamu. Karena bersama cintamu, aku merasa memiliki segalanya. Kamu adalah definisiku tentang rumah, tentang bahagia, tentang cukup. Aku mencintaimu kemarin, hari ini, dan setiap hari setelahnya.'},
+];
+const llGrid=document.getElementById('love-letters-grid');
+loveLetters.forEach(l=>{
+  const el=document.createElement('div');
+  el.className='love-letter-item';
+  el.innerHTML=`<div class="letter-item-title">💌 ${l.title}</div><div class="letter-item-preview">${l.preview}</div>`;
+  el.onclick=()=>openLetterModal(l.title,l.body);
+  llGrid.appendChild(el);
+});
+function openLetterModal(title,body){
+  document.getElementById('modal-title').textContent='💌 '+title;
+  document.getElementById('modal-body').textContent=body;
+  document.getElementById('letter-modal-overlay').classList.add('open');
+}
+function closeLetterModal(){document.getElementById('letter-modal-overlay').classList.remove('open')}
+
+// ============ GUEST BOOK ============
+const initialGuests=[
+  {name:'Mama & Papa',msg:'Selamat ulang tahun, Nak. Semoga hidupmu selalu dipenuhi kebahagiaan, kesehatan, dan cinta yang tulus.',date:'Hari Spesialmu'},
+  {name:'Sahabat Terbaikmu',msg:'Happy birthday! Kamu adalah teman terbaik yang pernah ada dalam hidupku. Semoga semua impianmu terwujud tahun ini! 🎉',date:'Dengan cinta'},
+];
+function renderGuests(){
+  const cont=document.getElementById('guest-entries');
+  cont.innerHTML='';
+  const allGuests=JSON.parse(localStorage.getItem('bday-guests')||'[]');
+  const all=[...initialGuests,...allGuests].reverse();
+  all.forEach(g=>{
+    const el=document.createElement('div');el.className='entry-card';
+    el.innerHTML=`<div class="entry-name">💕 ${g.name}</div><div class="entry-msg">"${g.msg}"</div><div class="entry-date">— ${g.date}</div>`;
+    cont.appendChild(el);
+  });
+}
+function submitGuest(){
+  const name=document.getElementById('guest-name').value.trim();
+  const msg=document.getElementById('guest-msg').value.trim();
+  if(!name||!msg){alert('Mohon isi nama dan pesan kamu 💌');return}
+  const guests=JSON.parse(localStorage.getItem('bday-guests')||'[]');
+  guests.push({name,msg,date:new Date().toLocaleDateString('id-ID')});
+  localStorage.setItem('bday-guests',JSON.stringify(guests));
+  document.getElementById('guest-name').value='';
+  document.getElementById('guest-msg').value='';
+  renderGuests();
+}
+renderGuests();
+
+// ============ LOVE CALCULATOR ============
+function calcLove(){
+  const n1=document.getElementById('name1').value.trim();
+  const n2=document.getElementById('name2').value.trim();
+  if(!n1||!n2){document.getElementById('calc-result').textContent='Masukkan kedua nama dulu! 💕';return}
+  let sum=0;
+  (n1+n2).toLowerCase().replace(/\s/g,'').split('').forEach(c=>sum+=c.charCodeAt(0));
+  const pct=50+(sum%50);
+  const msgs=pct<70?'Kecocokan yang baik! Cinta butuh perjuangan 💕':pct<85?'Kecocokan luar biasa! Kalian sangat serasi 💖':'SEMPURNA! Kalian diciptakan satu sama lain ❤️';
+  document.getElementById('calc-result').textContent=`${pct}% — ${msgs}`;
+}
+
+// ============ SPIN WHEEL ============
+const wheelPrizes=['Pelukan erat 🤗','Ciuman manis 😘','Kencan malam 🌙','Pijat romantis 💆','Masak bersama 👩‍🍳','Surat cinta 💌','Film marathon 🎬','Hari istimewa kamu 👑'];
+const wheelColors=['#e8527a','#c9a84c','#f06292','#ff8a80','#a8294f','#d4a017','#e91e63','#ff6f00'];
+let spinning=false,currentAngle=0;
+function drawWheel(){
+  const wCanvas=document.getElementById('wheel-canvas');
+  const wCtx=wCanvas.getContext('2d');
+  const cx=140,cy=140,r=130,n=wheelPrizes.length;
+  const arc=2*Math.PI/n;
+  wCtx.clearRect(0,0,280,280);
+  for(let i=0;i<n;i++){
+    const start=currentAngle+i*arc;
+    wCtx.beginPath();wCtx.moveTo(cx,cy);
+    wCtx.arc(cx,cy,r,start,start+arc);wCtx.closePath();
+    wCtx.fillStyle=wheelColors[i];wCtx.fill();
+    wCtx.strokeStyle='white';wCtx.lineWidth=2;wCtx.stroke();
+    wCtx.save();wCtx.translate(cx,cy);wCtx.rotate(start+arc/2);
+    wCtx.fillStyle='white';wCtx.font='bold 11px Lato';
+    wCtx.textAlign='right';wCtx.fillText(wheelPrizes[i],r-10,5);
+    wCtx.restore();
+  }
+  wCtx.beginPath();wCtx.arc(cx,cy,20,0,2*Math.PI);
+  wCtx.fillStyle='white';wCtx.fill();
+  wCtx.strokeStyle='#e8527a';wCtx.lineWidth=3;wCtx.stroke();
+}
+drawWheel();
+function spinWheel(){
+  if(spinning)return;spinning=true;
+  document.getElementById('spin-btn').disabled=true;
+  document.getElementById('wheel-result').textContent='⏳ Berputar...';
+  const totalRot=2*Math.PI*(5+Math.random()*5);
+  const dur=4000;const start=Date.now();
+  const initAngle=currentAngle;
+  function animate(){
+    const elapsed=Date.now()-start;const t=elapsed/dur;
+    if(t>=1){
+      spinning=false;document.getElementById('spin-btn').disabled=false;
+      const n=wheelPrizes.length;const arc=2*Math.PI/n;
+      const normalAngle=((2*Math.PI-(currentAngle%(2*Math.PI)))%(2*Math.PI));
+      const idx=Math.floor(normalAngle/arc)%n;
+      document.getElementById('wheel-result').textContent='🎁 Hadiahmu: '+wheelPrizes[idx]+'!';
+      drawWheel();return;
+    }
+    const ease=1-Math.pow(1-t,4);
+    currentAngle=initAngle+totalRot*ease;
+    drawWheel();requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+}
+
+// ============ WISH TREE ============
+const defaultWishes=['Semoga selalu bahagia 🌟','Kesehatan yang sempurna 💪','Karir yang gemilang 🚀','Keluarga yang harmonis 👨‍👩‍👧','Cinta yang kekal abadi ❤️','Impian yang terwujud ✨'];
+function renderWishes(){
+  const grid=document.getElementById('wishes-grid');grid.innerHTML='';
+  const userWishes=JSON.parse(localStorage.getItem('bday-wishes')||'[]');
+  [...defaultWishes,...userWishes].forEach(w=>{
+    const tag=document.createElement('div');tag.className='wish-tag';tag.textContent=w;grid.appendChild(tag);
+  });
+}
+function addWish(){
+  const val=document.getElementById('wish-input').value.trim();
+  if(!val)return;
+  const wishes=JSON.parse(localStorage.getItem('bday-wishes')||'[]');
+  wishes.push(val);localStorage.setItem('bday-wishes',JSON.stringify(wishes));
+  document.getElementById('wish-input').value='';renderWishes();
+}
+renderWishes();
+document.getElementById('wish-input').addEventListener('keypress',e=>{if(e.key==='Enter')addWish()});
+
+// ============ PLAYLIST ============
+const songs=[
+  {title:'A Thousand Years',artist:'Christina Perri',note:'Lagu yang selalu menemani kita',icon:'🎵'},
+  {title:'Perfect',artist:'Ed Sheeran',note:'Kamu sempurna di mataku',icon:'💕'},
+  {title:'All of Me',artist:'John Legend',note:'Semua dariku untuk semua darimu',icon:'❤️'},
+  {title:'Thinking Out Loud',artist:'Ed Sheeran',note:'Bersama sampai tua',icon:'🌹'},
+  {title:'Can\'t Help Falling in Love',artist:'Elvis Presley',note:'Aku tidak bisa menahan rasa ini',icon:'✨'},
+  {title:'Aku Cinta Kamu',artist:'Lagu Kenangan',note:'Tiga kata yang selalu bermakna',icon:'💖'},
+];
+let playingIdx=0;
+function renderPlaylist(){
+  const list=document.getElementById('playlist-list');
+  list.innerHTML='';
+  songs.forEach((s,i)=>{
+    const item=document.createElement('div');
+    item.className='playlist-item'+(i===playingIdx?' playing':'');
+    item.innerHTML=`<div class="song-icon">${s.icon}</div><div><div class="song-title">${s.title}</div><div class="song-artist">${s.artist}</div><div class="song-note">${s.note}</div></div>`;
+    item.onclick=()=>{playingIdx=i;renderPlaylist();document.getElementById('np-title').textContent=s.title;document.getElementById('np-artist').textContent=s.artist};
+    list.appendChild(item);
+  });
+}
+renderPlaylist();
+document.getElementById('np-title').textContent=songs[0].title;
+document.getElementById('np-artist').textContent=songs[0].artist;
+
+// ============ MAP LOCATIONS ============
+const locations=[
+  {pin:'☕',name:'Kafe Pertama Kita',desc:'Tempat di mana segalanya dimulai dengan secangkir kopi',date:'Awal Cerita',story:'Di sudut kafe yang sunyi itu, kita duduk berdua untuk pertama kalinya. Aku ingat jantungku berdegup kencang ketika kamu pertama kali tersenyum padaku. Kopi sore itu menjadi yang paling berkesan sepanjang hidupku.'},
+  {pin:'🌅',name:'Pantai Kenangan',desc:'Matahari tenggelam yang paling indah yang pernah kita lihat',date:'Momen Tak Terlupakan',story:'Kita duduk di atas pasir, menonton matahari tenggelam di cakrawala. Kamu bersandar di bahuku dan aku tahu — ini adalah momen yang ingin aku ulangi selamanya.'},
+  {pin:'🌳',name:'Taman Favorit',desc:'Jalan-jalan sore yang selalu kita rindukan',date:'Rutinitas Manis',story:'Setiap sore Minggu kita berjalan di taman ini. Mengobrol, tertawa, dan kadang diam — tapi diamnya pun terasa menyenangkan. Tempat ini selalu menjadi favorit kita.'},
+  {pin:'🍝',name:'Restoran Spesial',desc:'Makan malam romantis pertama kita berdua',date:'Perayaan Kecil',story:'Kamu memakai baju yang kamu bilang biasa saja, tapi di mataku kamu terlihat luar biasa. Malam itu, di meja nomor tujuh, aku berjanji dalam hati untuk selalu bersamamu.'},
+];
+const mapCont=document.getElementById('map-locations');
+locations.forEach(l=>{
+  const item=document.createElement('div');
+  item.className='map-location';
+  item.innerHTML=`<div class="map-pin">${l.pin}</div><div><div class="map-name">${l.name}</div><div class="map-desc">${l.desc}</div><div class="map-date">📅 ${l.date}</div></div><div class="map-tooltip">${l.story}</div>`;
+  item.onclick=()=>item.classList.toggle('expanded');
+  mapCont.appendChild(item);
+});
+
+// ============ SECRET MESSAGE ============
+function checkSecret(){
+  const code=document.getElementById('secret-code').value.trim();
+  const msg=document.getElementById('secret-msg');
+  if(code===CONFIG.secretCode){
+    msg.innerHTML=`🌹 Kamu berhasil membuka pesan rahasia ini! <br><br>
+    <em>Sayang, kalau kamu membaca ini, artinya kamu tahu kode rahasia kita. Kode itu bukan sekadar angka — itu adalah tanggal yang akan selalu aku ingat. Hari di mana hatiku resmi menjadi milikmu. Aku mencintaimu dengan cara yang tidak bisa aku jelaskan dengan kata-kata. Tapi satu hal yang pasti — cintaku untukmu tidak pernah berakhir. Selamat ulang tahun, satu-satunya. ❤️</em>`;
+    msg.style.display='block';launchConfetti();
+  }else{
+    msg.textContent='❌ Kode salah. Coba lagi, sayang...';msg.style.display='block';
+    setTimeout(()=>{msg.style.display='none'},2000);
+  }
+}
+document.getElementById('secret-code').addEventListener('keypress',e=>{if(e.key==='Enter')checkSecret()});
+
+const starsContainer=document.getElementById('ending-stars');
+for(let i=0;i<50;i++){
+  const star=document.createElement('div');
+  star.className='star';
+  const size=Math.random()*3+1;
+  star.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*2}s`;
+  starsContainer.appendChild(star);
+}
+
+const months=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+document.getElementById('hero-birthdate').textContent=`✨ ${CONFIG.birthdayDay} ${months[CONFIG.birthdayMonth-1]} — Hari Yang Paling Indah ✨`;
+
+setTimeout(()=>{checkReveal();checkLetter()},300);
+</script>
+</body>
+</html>
